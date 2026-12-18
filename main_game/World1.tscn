@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://buoqilkwimm3y"]
+
+[ext_resource type="Script" uid="uid://b6r6nb4fbeh8w" path="res://main_game/day_night_visuals.gd" id="1_s6heg"]
+[ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://player_stuff/player.tscn" id="2_5qege"]
+[ext_resource type="PackedScene" uid="uid://ia3ply1cgbk8" path="res://box.tscn" id="2_riiul"]
+[ext_resource type="PackedScene" uid="uid://b6v10k3rqnm6s" path="res://sun_stuff/sun.tscn" id="3_b8q3m"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_riiul"]
+
+[node name="World1" type="Node2D" unique_id=1499760305 node_paths=PackedStringArray("sun", "ambient")]
+script = ExtResource("1_s6heg")
+sun = NodePath("Sun")
+ambient = NodePath("CanvasModulate")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1489831029]
+
+[node name="box" parent="." unique_id=659404725 instance=ExtResource("2_riiul")]
+position = Vector2(128, 8)
+physics_material_override = SubResource("PhysicsMaterial_riiul")
+
+[node name="player" parent="." unique_id=1198927915 instance=ExtResource("2_5qege")]
+
+[node name="Sun" parent="." unique_id=1532460952 instance=ExtResource("3_b8q3m")]

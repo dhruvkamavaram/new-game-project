@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://ia3ply1cgbk8"]
+
+[ext_resource type="Texture2D" uid="uid://dx107yb4f1dad" path="res://player_stuff/white_square.png" id="1_g2tbl"]
+[ext_resource type="Script" uid="uid://d3te1lf1li1xa" path="res://sun_blocker.gd" id="1_oq5cr"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_oq5cr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h18qq"]
+size = Vector2(80, 80)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_riiul"]
+polygon = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+
+[node name="box" type="StaticBody2D" unique_id=359163694]
+physics_material_override = SubResource("PhysicsMaterial_oq5cr")
+script = ExtResource("1_oq5cr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=513830327]
+shape = SubResource("RectangleShape2D_h18qq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=813345133]
+modulate = Color(0.28945956, 0.19108567, 9.62615e-08, 1)
+texture_filter = 1
+position = Vector2(2.1692802e-06, 2.3841858e-07)
+scale = Vector2(0.078895465, 0.078895465)
+texture = ExtResource("1_g2tbl")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1703099238]
+occluder = SubResource("OccluderPolygon2D_riiul")

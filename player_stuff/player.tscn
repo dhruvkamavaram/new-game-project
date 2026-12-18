@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://hceml6kvgmqh" path="res://player_stuff/player.gd" id="1_fp3om"]
 [ext_resource type="Texture2D" uid="uid://dx107yb4f1dad" path="res://player_stuff/white_square.png" id="1_t7sdc"]
+[ext_resource type="Script" uid="uid://b5tomikpwgx03" path="res://player_stuff/sun_exposure.gd" id="3_gcccv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h18qq"]
 size = Vector2(32, 48)
@@ -16,3 +17,8 @@ texture = ExtResource("1_t7sdc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1013735996]
 shape = SubResource("RectangleShape2D_h18qq")
+
+[node name="SunExposure" type="Node2D" parent="." unique_id=919965721]
+script = ExtResource("3_gcccv")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=209148096]

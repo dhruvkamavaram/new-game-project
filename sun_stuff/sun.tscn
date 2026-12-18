@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://b6v10k3rqnm6s"]
+
+[node name="Sun" type="DirectionalLight2D" unique_id=1532460952]
