@@ -1,23 +1,34 @@
 [gd_scene format=3 uid="uid://buoqilkwimm3y"]
 
-[ext_resource type="Script" uid="uid://b6r6nb4fbeh8w" path="res://main_game/day_night_visuals.gd" id="1_s6heg"]
+[ext_resource type="Script" uid="uid://ktxrfin4mrng" path="res://main_game/shadow_layer.gd" id="1_riiul"]
+[ext_resource type="Script" uid="uid://36w33psv2jss" path="res://sun_stuff/day_night_tint.gd" id="1_y3llc"]
 [ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://player_stuff/player.tscn" id="2_5qege"]
 [ext_resource type="PackedScene" uid="uid://ia3ply1cgbk8" path="res://box.tscn" id="2_riiul"]
-[ext_resource type="PackedScene" uid="uid://b6v10k3rqnm6s" path="res://sun_stuff/sun.tscn" id="3_b8q3m"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_riiul"]
 
-[node name="World1" type="Node2D" unique_id=1499760305 node_paths=PackedStringArray("sun", "ambient")]
-script = ExtResource("1_s6heg")
-sun = NodePath("Sun")
-ambient = NodePath("CanvasModulate")
+[node name="World1" type="Node2D" unique_id=1499760305]
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1489831029]
+script = ExtResource("1_y3llc")
 
-[node name="box" parent="." unique_id=659404725 instance=ExtResource("2_riiul")]
+[node name="ground" type="Node2D" parent="." unique_id=537588674]
+z_index = -10
+
+[node name="Floor" type="Polygon2D" parent="ground" unique_id=1700000001]
+color = Color(0.42, 0.5, 0.36, 1)
+polygon = PackedVector2Array(-3000, -3000, 3000, -3000, 3000, 3000, -3000, 3000)
+
+[node name="ShadowLayer" type="Node2D" parent="." unique_id=1437990287]
+z_index = -5
+texture_filter = 1
+script = ExtResource("1_riiul")
+
+[node name="everything" type="Node2D" parent="." unique_id=1537859857]
+y_sort_enabled = true
+
+[node name="box" parent="everything" unique_id=659404725 instance=ExtResource("2_riiul")]
 position = Vector2(128, 8)
 physics_material_override = SubResource("PhysicsMaterial_riiul")
 
-[node name="player" parent="." unique_id=1198927915 instance=ExtResource("2_5qege")]
-
-[node name="Sun" parent="." unique_id=1532460952 instance=ExtResource("3_b8q3m")]
+[node name="player" parent="everything" unique_id=1198927915 instance=ExtResource("2_5qege")]
